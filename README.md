@@ -215,6 +215,147 @@ The following functionalities have been implemented and tested:
 - Role-based authorization.
 - Admin dashboard and registered users listing.
 
+## 📡 API Documentation & Sample Outputs
+
+Base URL: `http://localhost:5000`
+
+### 1. Authentication APIs
+
+**POST `/api/auth/signup`**
+
+Sample Request:
+```json
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "Test@123"
+}
+```
+
+Sample Response:
+```json
+{
+  "success": true,
+  "message": "User registered successfully."
+}
+```
+
+**POST `/api/auth/login`**
+
+Sample Request:
+```json
+{
+  "email": "test@example.com",
+  "password": "Test@123"
+}
+```
+
+Sample Response:
+```json
+{
+  "success": true,
+  "token": "JWT_TOKEN",
+  "user": {
+    "id": "USER_ID",
+    "username": "testuser",
+    "email": "test@example.com",
+    "role": "user"
+  }
+}
+```
+
+### 2. Notes APIs
+
+All notes APIs require a valid JWT token in the Authorization header.
+
+```text
+Authorization: Bearer JWT_TOKEN
+```
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/notes` | Create a note |
+| GET | `/api/notes` | Retrieve user's notes |
+| PUT | `/api/notes/:id` | Update a note |
+| DELETE | `/api/notes/:id` | Delete a note |
+
+**Sample Create Note Request:**
+
+```json
+{
+  "title": "My First Note",
+  "content": "This is a sample secure note."
+}
+```
+
+**Sample Response:**
+
+```json
+{
+  "success": true,
+  "message": "Note created successfully."
+}
+```
+
+### 3. Admin APIs
+
+**GET `/api/notes/admin-check`**
+
+Checks whether the logged-in user has administrator privileges.
+
+**GET `/api/notes/admin/users`**
+
+Returns the registered users. Requires an Admin JWT token.
+
+Sample Response:
+
+```json
+{
+  "success": true,
+  "users": [
+    {
+      "_id": "USER_ID",
+      "username": "testuser",
+      "email": "test@example.com",
+      "role": "user"
+    }
+  ]
+}
+```
+
+### 4. Real-Time Chat
+
+Real-time messaging is implemented using Socket.IO.
+
+Main events:
+
+- `joinRoom`
+- `previousMessages`
+- `sendMessage`
+- `receiveMessage`
+
+### 5. Error Response Examples
+
+**401 Unauthorized**
+
+```json
+{
+  "success": false,
+  "message": "Authentication required."
+}
+```
+
+**403 Forbidden**
+
+```json
+{
+  "success": false,
+  "message": "Access forbidden. Insufficient permissions."
+}
+```
+
+> Note: These are illustrative sample responses. Actual response fields and messages should match the running API implementation.
+
 ## 🎯 Project Objective
 
 The main objective of Secure Connect is to develop a secure and interactive communication platform that combines authentication, personal information management and real-time messaging while maintaining controlled access through role-based authorization.
